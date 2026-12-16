@@ -1,0 +1,3458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- ===================================================================== -->
+  <!-- 1. METADADOS, SEO E CONFIGURAÇÕES INICIAIS DA PÁGINA                  -->
+  <!-- ===================================================================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Diniz | Impressões 3D Personalizadas, Action Figures &amp; Peças Sob Medida</title>
+  <meta name="description" content="Transformamos suas ideias e projetos 3D em peças reais de alta precisão. Confira nosso catálogo ou peça seu orçamento personalizado." />
+  <meta name="theme-color" content="#f8fafc" />
+  <link rel="icon" type="image/svg" href="logo-diniz.svg" />
+  <link rel="apple-touch-icon" href="logo-diniz.svg" />
+
+  <!-- Tags Open Graph para quando o link for compartilhado no Instagram ou WhatsApp -->
+  <meta property="og:title" content="3D Diniz | Studio de Impressão 3D" />
+  <meta property="og:description" content="Catálogo oficial pronta entrega e orçamentos personalizados." />
+  <meta property="og:type" content="website" />
+
+  <!-- ===================================================================== -->
+  <!-- 2. ESTILOS CSS PUROS (ORGANIZADOS E COMENTADOS PARA FÁCIL EDIÇÃO)     -->
+  <!-- ===================================================================== -->
+  <style>
+    /* ---------------------------------------------------------------------
+       2.1. VARIÁVEIS DE CORES E TEMAS (MODO CLARO PADRÃO E MODO ESCURO)
+       Para alterar as cores principais do site, basta editar os valores aqui.
+       --------------------------------------------------------------------- */
+    :root {
+      --bg-page: #f8fafc;          /* Fundo principal da página (Modo Claro) */
+      --bg-card: #ffffff;          /* Fundo dos cartões e modais */
+      --bg-subtle: #f1f5f9;        /* Fundo de campos de formulário e botões secundários */
+      --bg-header: rgba(255, 255, 255, 0.88);
+      --text-main: #0f172a;        /* Cor principal dos textos */
+      --text-muted: #64748b;       /* Cor secundária (descrições e legendas) */
+      --border-color: #e2e8f0;     /* Cor das bordas sutis */
+      --grid-line: rgba(6, 182, 212, 0.07);
+
+      /* Cores de destaque da marca 3D Diniz */
+      --primary: #0156E5;          /* Ciano principal */
+      --primary-hover: #0156E5;    /* Ciano ao passar o mouse */
+      --primary-text: #ffffff;     /* Texto escuro sobre botão ciano */
+      --success: #2AA81A;          /* Verde (WhatsApp / Pronta Entrega) */
+      --success-hover: #2AA81A;
+      --danger: #ef4444;           /* Vermelho (Excluir / Sair) */
+      --warning: #f59e0b;          /* Amarelo (Avaliações / Sob encomenda) */
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.16);
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+    }
+
+    /* Sobrescreve as variáveis acima quando a classe .dark está ativa no <html> */
+    html.dark {
+      --bg-page: #090d16;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --bg-header: rgba(9, 13, 22, 0.88);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #1e293b;
+      --grid-line: rgba(34, 211, 238, 0.06);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ---------------------------------------------------------------------
+       2.2. RESET BÁSICO E TIPOGRAFIA
+       --------------------------------------------------------------------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Classe utilitária usada pelo JavaScript para esconder/mostrar elementos */
+    .hidden {
+      display: none !important;
+    }
+
+    /* Fonte monoespaçada para preços e etiquetas técnicas */
+    .font-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Animação suave de entrada para modais e cartões */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.3s ease-out forwards;
+    }
+
+    /* Container centralizador padrão do site */
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ---------------------------------------------------------------------
+       2.3. CABEÇALHO (HEADER) DA VITRINE
+       --------------------------------------------------------------------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.28);
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-accent {
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-link {
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s, background-color 0.2s;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background-color: var(--primary);
+      color: var(--primary-text);
+      font-size: 0.7rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ---------------------------------------------------------------------
+       2.4. BOTÕES PADRONIZADOS
+       --------------------------------------------------------------------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-lg);
+      font-size: 0.875rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .btn-sm {
+      padding: 9px 15px;
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-text);
+      box-shadow: 0 6px 18px rgba(6, 182, 212, 0.22);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    .btn-success {
+      background-color: var(--success);
+      color: #042f2e;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.22);
+    }
+
+    .btn-success:hover {
+      background-color: var(--success-hover);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+    }
+
+    .btn-subtle {
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .btn-danger {
+      background-color: rgba(239, 68, 68, 0.12);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+    }
+
+    .btn-danger:hover {
+      background-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .w-full {
+      width: 100%;
+    }
+
+    /* ---------------------------------------------------------------------
+       2.5. SEÇÃO HERO (APRESENTAÇÃO CLEAN)
+       --------------------------------------------------------------------- */
+    .hero-section {
+      text-align: center;
+      padding: 48px 20px 36px;
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    }
+
+    .hero-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background-color: rgba(6, 182, 212, 0.12);
+      color: var(--primary-hover);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    html.dark .hero-pill {
+      color: var(--primary);
+    }
+
+    .hero-title {
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin: 0 auto 24px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* ---------------------------------------------------------------------
+       2.6. BUSCA, FILTROS E GRADE DE PRODUTOS
+       --------------------------------------------------------------------- */
+    .main-content {
+      padding-top: 12px;
+      padding-bottom: 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+    }
+
+    .catalog-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+      max-width: 420px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-field:focus {
+      border-color: var(--primary);
+    }
+
+    .search-input {
+      padding-left: 40px;
+    }
+
+    .ready-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .category-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 22px;
+      scrollbar-width: none;
+    }
+
+    .category-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-lg);
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      transition: all 0.2s;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary);
+      color: var(--text-main);
+    }
+
+    .pill-btn.active {
+      background-color: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Grade responsiva de produtos: ajusta colunas automaticamente */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .product-thumb {
+      position: relative;
+      aspect-ratio: 4 / 4;
+      background-color: var(--bg-subtle);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover .product-thumb img {
+      transform: scale(1.04);
+    }
+
+    .badge-ready {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background-color: #3977e3;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .product-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-cat {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .product-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      transition: color 0.2s;
+    }
+
+    .product-card:hover .product-title {
+      color: var(--primary);
+    }
+
+    .product-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-footer {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .product-price {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+    }
+
+    /* ---------------------------------------------------------------------
+       2.7. SEÇÃO DE CONTATO E ENCOMENDA SOB MEDIDA
+       --------------------------------------------------------------------- */
+    .contact-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .contact-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background-color: rgba(16, 185, 129, 0.12);
+      color: var(--success-hover);
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    html.dark .contact-tag {
+      color: var(--success);
+    }
+
+    .contact-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .contact-text {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .quote-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .quote-form .input-field {
+      background-color: var(--bg-subtle);
+    }
+
+    .quote-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .file-upload-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-subtle);
+      border: 1px dashed var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      max-width: 260px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .file-upload-label:hover {
+      border-color: var(--primary);
+      color: var(--text-main);
+    }
+
+    /* ---------------------------------------------------------------------
+       2.8. RODAPÉ E BOTÃO FLUTUANTE DO WHATSAPP
+       --------------------------------------------------------------------- */
+    .site-footer {
+      border-top: 1px solid var(--border-color);
+      padding: 28px 20px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      transition: color 0.2s;
+    }
+
+    .footer-link-btn:hover {
+      color: var(--primary);
+    }
+
+    .floating-whatsapp {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 40;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: var(--success);
+      color: #042f2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.38);
+      transition: transform 0.2s ease;
+    }
+
+    .floating-whatsapp:hover {
+      transform: scale(1.07);
+    }
+
+    /* ---------------------------------------------------------------------
+       2.9. PAINEL ADMINISTRATIVO (APENAS QUANDO O LOJISTA FAZ LOGIN)
+       --------------------------------------------------------------------- */
+    .admin-portal {
+      min-height: 100vh;
+      padding: 28px 20px 64px;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .admin-header-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .admin-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: rgba(16, 185, 129, 0.14);
+      color: var(--success-hover);
+      font-size: 0.7rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    html.dark .admin-badge {
+      color: var(--success);
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .admin-tab-btn {
+      padding: 9px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+      font-weight: 600;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+    }
+
+    .admin-tab-btn.active {
+      background-color: var(--text-main);
+      color: var(--bg-page);
+      border-color: var(--text-main);
+      font-weight: 700;
+    }
+
+    html.dark .admin-tab-btn.active {
+      background-color: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .panel-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+    }
+
+    .panel-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    /* Lista de produtos no Painel Admin */
+    .admin-product-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .admin-product-row:last-child {
+      border-bottom: none;
+    }
+
+    .admin-product-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .admin-product-thumb {
+      width: 64px;
+      height: 54px;
+      border-radius: var(--radius-md);
+      object-fit: contain;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    /* Caixa de entrada de pedidos e mensagens */
+    .inbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .inbox-card {
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* ---------------------------------------------------------------------
+       2.10. MODAIS (JANELAS SOBREPOSTAS)
+       --------------------------------------------------------------------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-card-lg {
+      max-width: 720px;
+    }
+
+    .modal-card-xl {
+      max-width: 820px;
+    }
+
+    .modal-card-sm {
+      max-width: 380px;
+      padding: 24px;
+    }
+
+    .modal-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background-color: var(--bg-card);
+      z-index: 5;
+    }
+
+    .modal-body {
+      padding: 22px;
+    }
+
+    .modal-footer {
+      padding: 18px 22px;
+      border-top: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+    }
+
+    /* Detalhes do produto dentro do modal + Galeria com setas e transição */
+    .product-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .detail-gallery-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      min-height: 260px;
+      background-color: var(--bg-subtle);
+    }
+
+    .product-detail-img {
+      width: 100%;
+      height: 100%;
+      min-height: 250px;
+      max-height: 380px;
+      object-fit: contain;
+      background-color: var(--bg-subtle);
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+
+    .product-detail-img.is-switching {
+      opacity: 0;
+      transform: scale(0.985);
+    }
+
+    .gallery-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: rgba(15, 23, 42, 0.62);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+      z-index: 2;
+    }
+
+    .gallery-nav-btn:hover {
+      background-color: var(--primary);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .gallery-nav-btn.prev {
+      left: 10px;
+    }
+
+    .gallery-nav-btn.next {
+      right: 10px;
+    }
+
+    .gallery-counter-pill {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: rgba(15, 23, 42, 0.62);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+    }
+
+    .detail-thumb-item {
+      width: 54px;
+      height: 44px;
+      object-fit: contain;
+      background-color: var(--bg-card);
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid var(--border-color);
+      opacity: 0.72;
+      transition: border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .detail-thumb-item:hover {
+      opacity: 1;
+    }
+
+    .detail-thumb-item.active {
+      border-color: var(--primary);
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+
+    /* Carrinho */
+    .cart-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-subtle);
+      margin-bottom: 10px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      font-weight: 700;
+    }
+
+    /* Editor Moderno de Produto (Painel do Lojista) */
+    .editor-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .editor-section-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .editor-section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .editor-section-card .input-field {
+      background-color: var(--bg-card);
+      border-radius: var(--radius-md);
+    }
+
+    .editor-field-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text-main);
+    }
+
+    .price-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .price-prefix {
+      position: absolute;
+      left: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .price-input-wrap .input-field {
+      padding-left: 38px;
+    }
+
+    .ready-toggle-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.2s;
+    }
+
+    .ready-toggle-card:hover {
+      border-color: var(--primary);
+    }
+
+    .ready-toggle-card input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .cat-action-chip {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      transition: background-color 0.2s;
+    }
+
+    .cat-action-chip.add {
+      background-color: rgba(1, 86, 229, 0.12);
+      color: var(--primary);
+    }
+
+    .cat-action-chip.del {
+      background-color: rgba(239, 68, 68, 0.12);
+      color: var(--danger);
+    }
+
+    .gallery-slot-primary {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gallery-preview-box {
+      position: relative;
+      width: 100%;
+      height: 150px;
+      border-radius: 10px;
+      background-color: var(--bg-subtle);
+      border: 1px dashed var(--border-color);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .gallery-secondary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .gallery-slot-mini {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .gallery-preview-mini {
+      position: relative;
+      width: 100%;
+      height: 86px;
+      border-radius: 8px;
+      background-color: var(--bg-subtle);
+      border: 1px dashed var(--border-color);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-preview-mini img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .gallery-slot-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background-color: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 0.65rem;
+      font-weight: 700;
+    }
+
+    .gallery-clear-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background-color: rgba(239, 68, 68, 0.9);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .editor-upload-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .editor-upload-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* ---------------------------------------------------------------------
+       2.11. BANNER LGPD E NOTIFICAÇÕES (TOAST)
+       --------------------------------------------------------------------- */
+    .lgpd-banner {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      right: 18px;
+      max-width: 420px;
+      z-index: 45;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .toast-container {
+      position: fixed;
+      top: 80px;
+      right: 18px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 320px;
+      width: calc(100% - 36px);
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      background-color: #0f172a;
+      color: #ffffff;
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ---------------------------------------------------------------------
+       2.12. RESPONSIVIDADE PARA CELULARES E TABLETS
+       --------------------------------------------------------------------- */
+    @media (max-width: 768px) {
+      .nav-link {
+        display: none;
+      }
+
+      .contact-card {
+        grid-template-columns: 1fr;
+        padding: 24px;
+        gap: 24px;
+      }
+
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .product-detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .editor-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- 3. VITRINE PÚBLICA DO CLIENTE (APENAS PRODUTOS E CONTATO)             -->
+  <!-- ===================================================================== -->
+  <div id="storefront-view">
+
+    <!-- 3.1. Cabeçalho Superior Fixo -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <!-- Logotipo da 3D Diniz -->
+        <a href="#" class="brand-logo">
+          <div class="brand-icon">
+            <img src="logo-diniz.jpeg" alt="Logo 3D Diniz" />
+          </div>
+          
+        </a>
+
+        <!-- Links rápidos, Alternância de Tema (Claro/Escuro) e Sacola -->
+        <div class="header-actions">
+          <a href="#catalogo" class="nav-link">Produtos</a>
+          <a href="#contato" class="nav-link">Contato</a>
+
+          <!-- Botão de Modo Claro / Escuro -->
+          <button type="button" onclick="toggleDarkMode()" class="icon-btn" aria-label="Alternar tema claro ou escuro" title="Alternar tema">
+            <!-- Ícone Lua (visível no modo claro) -->
+            <svg id="icon-moon" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <!-- Ícone Sol (visível no modo escuro) -->
+            <svg id="icon-sun" class="hidden" width="17" height="17" fill="none" stroke="#fbbf24" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+
+          <!-- Botão da Sacola de Compras -->
+          <button type="button" onclick="openCartModal()" class="icon-btn" aria-label="Abrir sacola de compras" title="Sua sacola">
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span id="cart-badge" class="cart-badge font-mono">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3.2. Seção Principal de Boas-Vindas (Hero) -->
+    <section class="hero-section">
+      <div class="hero-inner">
+        <span class="hero-pill font-mono"><a href="https://www.instagram.com/3ddiniz/" target="_blank" rel="noopener noreferrer">@3ddiniz</a> • Impressões 3D</span>
+        <h1 class="hero-title">Peças exclusivas impressas em 3D</h1>
+        <p class="hero-subtitle">
+          Escolha uma peça pronta abaixo para comprar online ou envie sua ideia para fazermos sob medida.
+        </p>
+        <div class="hero-buttons">
+          <a href="#catalogo" class="btn btn-primary">Ver Produtos</a>
+          <a href="#contato" class="btn btn-secondary">Pedir Peça Personalizada</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.3. Área Principal: Vitrine de Produtos + Formulário de Contato -->
+    <main class="container main-content">
+
+      <!-- SEÇÃO A: CATÁLOGO DE PRODUTOS -->
+      <section id="catalogo">
+        <!-- Barra de busca e filtro rápido de pronta entrega -->
+        <div class="catalog-controls">
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="search-input" oninput="filterAndRenderProducts()" placeholder="Buscar peça..." class="input-field search-input" />
+          </div>
+
+          <label class="ready-checkbox-label">
+            <input type="checkbox" id="filter-ready-only" onchange="filterAndRenderProducts()" />
+            <span>⚡ Só Pronta Entrega</span>
+          </label>
+        </div>
+
+        <!-- Botões de Categorias (gerados automaticamente pelo JavaScript) -->
+        <div id="category-pills" class="category-pills"></div>
+
+        <!-- Grade de Cartões de Produtos (preenchida pelo JavaScript) -->
+        <div id="products-grid" class="products-grid"></div>
+
+        <!-- Mensagem exibida quando a busca não encontra nenhuma peça -->
+        <div id="products-empty" class="empty-state hidden">
+          <p style="font-weight: 700; margin-bottom: 6px;">Nenhuma peça encontrada</p>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 16px;">
+            Podemos imprimir qualquer modelo sob encomenda para você.
+          </p>
+          <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+            <button type="button" onclick="resetFilters()" class="btn btn-sm btn-subtle">Mostrar Tudo</button>
+            <a href="#contato" class="btn btn-sm btn-primary">Solicitar Orçamento</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO B: CONTATO E ENCOMENDA SOB MEDIDA -->
+      <section id="contato">
+        <div class="contact-card">
+          <!-- Coluna Esquerda: Chamada para Contato -->
+          <div>
+            <span class="contact-tag font-mono">ATENDIMENTO DIRETO</span>
+            <h2 class="contact-title">Quer encomendar ou tirar uma dúvida?</h2>
+            <p class="contact-text">
+              Tem uma ideia, projeto ou referência? Envie os detalhes pelo formulário ao lado que retornamos rapidamente pelo WhatsApp.
+            </p>
+          </div>
+
+          <!-- Coluna Direita: Formulário de Contato / Orçamento -->
+          <form id="quote-form" onsubmit="submitCustomQuote(event)" class="quote-form">
+            <div class="form-row-2">
+              <input type="text" id="quote-name" required placeholder="Seu nome *" class="input-field" />
+              <input type="tel" id="quote-whatsapp" required placeholder="Seu WhatsApp *" class="input-field" />
+            </div>
+
+            <textarea id="quote-notes" rows="3" required placeholder="Descreva a peça que você precisa, cor ou detalhes do pedido... *" class="input-field"></textarea>
+
+            <div class="quote-actions-row">
+              <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- 3.4. Rodapé Discreto com Acesso Restrito do Lojista -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© 3D Diniz • Impressões 3D Sob Medida</span>
+        <div class="footer-links">
+          <button type="button" onclick="openPrivacyModal()" class="footer-link-btn">Privacidade</button>
+          <button type="button" onclick="handleAdminAccess()" class="footer-link-btn">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>Área do Lojista</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 3.5. Botão Flutuante Único do WhatsApp -->
+    <button type="button" onclick="openDirectWhatsApp('Olá Diniz! Vim pelo seu site e gostaria de fazer um pedido.')" class="floating-whatsapp" aria-label="Falar no WhatsApp">
+      <img src="whatsapp.png" alt="" width="24" height="24" />
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 4. PAINEL ADMINISTRATIVO DO DONO (OCULTO DOS CLIENTES ATÉ O LOGIN)    -->
+  <!-- ===================================================================== -->
+  <section id="view-admin" class="admin-portal hidden animate-fade-up">
+
+    <!-- 4.1. Cabeçalho do Painel Administrativo -->
+    <div class="admin-header-card">
+      <div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px;">
+          <span class="admin-badge font-mono" style="margin-bottom: 0;">PAINEL DO LOJISTA</span>
+          <span id="db-sync-badge" class="admin-badge font-mono" style="margin-bottom: 0; background-color: rgba(6, 182, 212, 0.14); color: var(--primary-hover);">⏳ Conectando banco...</span>
+        </div>
+        <h2 style="font-size: 1.4rem; font-weight: 800;">Gestão da Loja • 3D Diniz</h2>
+        <p style="font-size: 0.8rem; color: var(--text-muted);">
+          Área restrita para gerenciar produtos, pedidos e mensagens de clientes.
+        </p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <button type="button" onclick="openProductEditorModal()" class="btn btn-sm btn-primary">+ Novo Produto</button>
+        <button type="button" onclick="logoutAdmin()" class="btn btn-sm btn-danger">Sair para Loja</button>
+      </div>
+    </div>
+
+    <!-- 4.2. Abas de Navegação Interna do Painel -->
+    <div class="admin-tabs">
+      <button type="button" onclick="switchAdminSubTab('products')" id="admin-sub-btn-products" class="admin-tab-btn active">
+        📦 Produtos (<span id="admin-prod-count">0</span>)
+      </button>
+      <button type="button" onclick="switchAdminSubTab('inbox')" id="admin-sub-btn-inbox" class="admin-tab-btn">
+        📥 Pedidos &amp; Mensagens (<span id="admin-inbox-count">0</span>)
+      </button>
+      <button type="button" onclick="switchAdminSubTab('settings')" id="admin-sub-btn-settings" class="admin-tab-btn">
+        ⚙️ Configurações da Loja
+      </button>
+    </div>
+
+    
+
+    <!-- 4.3. GERENCIAMENTO DE PRODUTOS (EDITAR / ADICIONAR / EXCLUIR) -->
+    <div id="admin-sub-products">
+      <div class="panel-box">
+        <div class="panel-box-header">
+          <div>
+            <h3 style="font-size: 1rem; font-weight: 700;">Catálogo de Produtos</h3>
+            <p style="font-size: 0.78rem; color: var(--text-muted);">Adicione ou edite peças com upload de imagem ou URL.</p>
+          </div>
+          <button type="button" onclick="openProductEditorModal()" class="btn btn-sm btn-primary">+ Nova Peça</button>
+        </div>
+        <div id="admin-products-list"></div>
+      </div>
+    </div>
+
+    <!-- 4.4. CAIXA DE ENTRADA DE PEDIDOS E MENSAGENS -->
+    <div id="admin-sub-inbox" class="hidden">
+      <div class="panel-box">
+        <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 16px;">📥 Pedidos &amp; Mensagens de Clientes</h3>
+        <div id="admin-orders-quotes-list" class="inbox-grid"></div>
+      </div>
+    </div>
+
+    <!-- 4.5. CONFIGURAÇÕES DA LOJA E ALTERAÇÃO DE SENHA -->
+    <div id="admin-sub-settings" class="hidden" style="max-width: 600px; display: flex; flex-direction: column; gap: 16px;">
+      <form onsubmit="saveStoreSettings(event)" class="panel-box" style="display: flex; flex-direction: column; gap: 14px;">
+        <h3 style="font-size: 1rem; font-weight: 700;">⚙️ Configurações da Loja</h3>
+
+        <div>
+          <label for="cfg-whatsapp" style="display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 4px;">WhatsApp Comercial (DDI + DDD + Número)</label>
+          <input type="text" id="cfg-whatsapp" placeholder="5528992753709" class="input-field font-mono" />
+          <p style="font-size: 0.7rem; color: var(--text-muted); margin-top: 4px;">
+            Informe apenas números com 55 + DDD + número (ex.: 5522999999999). Os pedidos da sacola e dúvidas serão enviados para este WhatsApp.
+          </p>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full">Salvar Configurações</button>
+      </form>
+
+      <form onsubmit="changeAdminPassword(event)" class="panel-box" style="display: flex; flex-direction: column; gap: 14px;" autocomplete="off">
+        <div>
+          <h3 style="font-size: 1rem; font-weight: 700;">🔐 Alterar senha de acesso</h3>
+          <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 5px;">
+            Atualize sua senha de acesso ao Painel do Lojista. Para sua segurança, informe primeiro a senha atual.
+          </p>
+        </div>
+
+        <div>
+          <label for="current-admin-password" style="display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 4px;">Senha atual</label>
+          <input type="password" id="current-admin-password" required autocomplete="current-password" placeholder="Digite sua senha atual" class="input-field" />
+        </div>
+
+        <div>
+          <label for="new-admin-password" style="display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 4px;">Nova senha</label>
+          <input type="password" id="new-admin-password" required minlength="6" autocomplete="new-password" placeholder="Crie uma nova senha (mínimo 6 caracteres)" class="input-field" />
+        </div>
+
+        <div>
+          <label for="confirm-admin-password" style="display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 4px;">Confirme a nova senha</label>
+          <input type="password" id="confirm-admin-password" required minlength="6" autocomplete="new-password" placeholder="Digite novamente a nova senha" class="input-field" />
+        </div>
+
+        <p id="password-change-error" class="hidden" role="alert" style="font-size: 0.76rem; color: var(--danger); font-weight: 600;"></p>
+        <button type="submit" id="change-password-btn" class="btn btn-primary w-full">Atualizar senha</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. JANELAS MODAIS (DETALHES, SACOLA, LOGIN, EDITOR DE PRODUTO)        -->
+  <!-- ===================================================================== -->
+
+  <!-- 5.1. Modal: Detalhes do Produto -->
+  <div id="product-detail-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-card-lg animate-fade-up">
+      <div id="product-detail-content"></div>
+    </div>
+  </div>
+
+  <!-- 5.2. Modal: Sacola de Compras & Fechamento no WhatsApp -->
+  <div id="cart-modal" class="modal-backdrop hidden">
+    <div class="modal-card animate-fade-up">
+      <div class="modal-header">
+        <h3 style="font-size: 1.05rem; font-weight: 800;">🛒 Seu Pedido 3D Diniz</h3>
+        <button type="button" onclick="closeModal('cart-modal')" class="icon-btn" style="width: 32px; height: 32px;">✕</button>
+      </div>
+
+      <div id="cart-items-container" class="modal-body"></div>
+
+      <div id="cart-footer" class="modal-footer">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <span style="font-size: 0.85rem; color: var(--text-muted);">Total do Pedido:</span>
+          <span id="cart-total-price" class="font-mono" style="font-size: 1.2rem; font-weight: 800;">R$ 0,00</span>
+        </div>
+        <button type="button" onclick="checkoutViaWhatsApp()" class="btn btn-sm btn-success w-full">📲 Finalizar Pedido no WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5.3. Modal: Login do Painel Administrativo -->
+  <div id="admin-login-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-card-sm animate-fade-up">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <span class="hero-pill font-mono" style="margin: 0;">ÁREA RESTRITA</span>
+        <button type="button" onclick="closeModal('admin-login-modal')" class="icon-btn" style="width: 30px; height: 30px;">✕</button>
+      </div>
+
+      <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 4px;">Acesso do Lojista • 3D Diniz</h3>
+      <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 18px;">
+        Entre para gerenciar produtos, pedidos e configurações da loja.
+      </p>
+
+      <form onsubmit="submitAdminLogin(event)" style="display: flex; flex-direction: column; gap: 12px;">
+        <div>
+          <label style="display: block; font-size: 0.76rem; font-weight: 600; margin-bottom: 4px;">E-mail Administrativo</label>
+          <input type="email" id="login-email" required placeholder="seuemail@3ddiniz.com.br" autocomplete="username" class="input-field" />
+        </div>
+        <div>
+          <label style="display: block; font-size: 0.76rem; font-weight: 600; margin-bottom: 4px;">Senha</label>
+          <input type="password" id="login-password" required placeholder="••••••••" autocomplete="current-password" class="input-field" />
+        </div>
+
+        <p id="login-error-msg" class="hidden" style="font-size: 0.76rem; color: var(--danger); font-weight: 600;"></p>
+        <button type="submit" id="login-submit-btn" class="btn btn-primary w-full">Entrar no Painel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5.4. Modal: Cadastro e Edição de Produtos (Design Moderno em 2 Colunas) -->
+  <div id="product-editor-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-card-xl animate-fade-up">
+      <div class="modal-header">
+        <div>
+          <h3 id="editor-modal-title" style="font-size: 1.08rem; font-weight: 800;">Cadastrar Nova Peça 3D</h3>
+          <p style="font-size: 0.74rem; color: var(--text-muted); margin-top: 2px;">Preencha os detalhes da peça e adicione até 3 fotos.</p>
+        </div>
+        <button type="button" onclick="closeModal('product-editor-modal')" class="icon-btn" style="width: 34px; height: 34px;">✕</button>
+      </div>
+
+      <form id="product-editor-form" onsubmit="saveProductFromEditor(event)" style="display: flex; flex-direction: column;">
+        <input type="hidden" id="edit-prod-id" />
+
+        <div class="modal-body editor-grid">
+          <!-- Coluna Esquerda: Informações da Peça -->
+          <div class="editor-section-card">
+            <div class="editor-section-title">
+              <span>📝 Informações da Peça</span>
+              <span class="font-mono" style="font-size: 0.68rem; color: var(--primary);">DADOS</span>
+            </div>
+
+            <div>
+              <label for="edit-prod-name" class="editor-field-label">Nome da Peça 3D *</label>
+              <input type="text" id="edit-prod-name" required placeholder="Ex: Busto Batman Arkham Knight 22cm" class="input-field" />
+            </div>
+
+            <div class="form-row-2">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                  <label for="edit-prod-category" class="editor-field-label" style="margin-bottom: 0;">Categoria *</label>
+                  <div style="display: flex; align-items: center; gap: 4px;">
+                    <button type="button" onclick="toggleNewCategoryBox()" class="cat-action-chip add font-mono">+ Nova</button>
+                    <button type="button" onclick="confirmDeleteSelectedCategory()" class="cat-action-chip del font-mono" title="Excluir categoria selecionada">Excluir</button>
+                  </div>
+                </div>
+                <select id="edit-prod-category" class="input-field">
+                  <option value="Action Figures">Action Figures</option>
+                  <option value="Decoração">Decoração</option>
+                  <option value="Utilidades & Setup">Utilidades &amp; Setup</option>
+                  <option value="Peças Técnicas">Peças Técnicas</option>
+                  <option value="Personalizados">Personalizados</option>
+                </select>
+                <!-- Campo rápido para criar nova categoria -->
+                <div id="new-category-box" class="hidden" style="display: flex; gap: 6px; margin-top: 8px;">
+                  <input type="text" id="new-category-input" placeholder="Nome da categoria..." class="input-field" style="padding: 8px 10px; font-size: 0.76rem;" />
+                  <button type="button" onclick="createNewCategory()" class="btn btn-sm btn-primary" style="padding: 8px 12px; font-size: 0.74rem;">Criar</button>
+                </div>
+              </div>
+
+              <div>
+                <label for="edit-prod-price" class="editor-field-label">Preço (R$) *</label>
+                <div class="price-input-wrap">
+                  <span class="price-prefix font-mono">R$</span>
+                  <input type="number" step="0.01" min="1" id="edit-prod-price" required placeholder="89.90" class="input-field font-mono" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div>
+                <label for="edit-prod-material" class="editor-field-label">Material de Impressão</label>
+                <input type="text" id="edit-prod-material" value="PLA+ Premium" class="input-field" />
+              </div>
+              <div>
+                <label for="edit-prod-specs" class="editor-field-label">Dimensões / Detalhes</label>
+                <input type="text" id="edit-prod-specs" placeholder="Ex: 18cm altura" class="input-field" />
+              </div>
+            </div>
+
+            <div>
+              <label for="edit-prod-desc" class="editor-field-label">Descrição do Produto</label>
+              <textarea id="edit-prod-desc" rows="3" placeholder="Acabamento, cores disponíveis, detalhes da peça..." class="input-field"></textarea>
+            </div>
+
+            <label class="ready-toggle-card">
+              <div>
+                <span style="display: block; font-size: 0.8rem; font-weight: 700;">⚡ Pronta Entrega</span>
+                <span style="display: block; font-size: 0.7rem; color: var(--text-muted);">Desmarque se a peça for feita apenas sob encomenda.</span>
+              </div>
+              <input type="checkbox" id="edit-prod-ready" checked />
+            </label>
+          </div>
+
+          <!-- Coluna Direita: Galeria de Imagens (Até 3 Fotos) -->
+          <div class="editor-section-card">
+            <div class="editor-section-title">
+              <span>📸 Fotos do Produto</span>
+              <span class="font-mono" style="font-size: 0.68rem; color: var(--primary);">ATÉ 3 FOTOS</span>
+            </div>
+
+            <!-- Slot 1 (Principal em Destaque) -->
+            <div class="gallery-slot-primary">
+              <div class="gallery-preview-box">
+                <span class="gallery-slot-badge">Foto 1 • Principal</span>
+                <button type="button" onclick="clearProductImageSlot(0)" class="gallery-clear-btn" title="Remover foto 1">✕</button>
+                <img id="edit-prod-preview-0" src="https://placehold.co/400x300/f1f5f9/0891b2?text=Foto+1" alt="Foto 1" />
+              </div>
+              <div style="display: flex; gap: 6px; align-items: center;">
+                <label for="edit-prod-file-0" class="editor-upload-btn">
+                  <span>📁 Enviar Foto</span>
+                  <input type="file" id="edit-prod-file-0" accept="image/*" onchange="handleProductImageUpload(event, 0)" class="hidden" />
+                </label>
+                <input type="url" id="edit-prod-url-0" oninput="handleProductImageUrlInput(event, 0)" placeholder="Ou cole a URL (https://...)" class="input-field" style="padding: 7px 10px; font-size: 0.74rem;" />
+              </div>
+            </div>
+
+            <!-- Slots 2 e 3 (Lado a Lado) -->
+            <div class="gallery-secondary-grid">
+              <!-- Slot 2 -->
+              <div class="gallery-slot-mini">
+                <div class="gallery-preview-mini">
+                  <span class="gallery-slot-badge">Foto 2</span>
+                  <button type="button" onclick="clearProductImageSlot(1)" class="gallery-clear-btn" title="Remover foto 2">✕</button>
+                  <img id="edit-prod-preview-1" src="https://placehold.co/400x300/f1f5f9/0891b2?text=Foto+2" alt="Foto 2" />
+                </div>
+                <label for="edit-prod-file-1" class="editor-upload-btn w-full">
+                  <span>📁 Foto 2</span>
+                  <input type="file" id="edit-prod-file-1" accept="image/*" onchange="handleProductImageUpload(event, 1)" class="hidden" />
+                </label>
+                <input type="url" id="edit-prod-url-1" oninput="handleProductImageUrlInput(event, 1)" placeholder="Ou URL..." class="input-field" style="padding: 6px 8px; font-size: 0.7rem;" />
+              </div>
+
+              <!-- Slot 3 -->
+              <div class="gallery-slot-mini">
+                <div class="gallery-preview-mini">
+                  <span class="gallery-slot-badge">Foto 3</span>
+                  <button type="button" onclick="clearProductImageSlot(2)" class="gallery-clear-btn" title="Remover foto 3">✕</button>
+                  <img id="edit-prod-preview-2" src="https://placehold.co/400x300/f1f5f9/0891b2?text=Foto+3" alt="Foto 3" />
+                </div>
+                <label for="edit-prod-file-2" class="editor-upload-btn w-full">
+                  <span>📁 Foto 3</span>
+                  <input type="file" id="edit-prod-file-2" accept="image/*" onchange="handleProductImageUpload(event, 2)" class="hidden" />
+                </label>
+                <input type="url" id="edit-prod-url-2" oninput="handleProductImageUrlInput(event, 2)" placeholder="Ou URL..." class="input-field" style="padding: 6px 8px; font-size: 0.7rem;" />
+              </div>
+            </div>
+
+            <p id="edit-prod-img-status" style="font-size: 0.72rem; color: var(--text-muted); line-height: 1.4;">
+              Envie até 3 fotos do seu celular/PC (otimizadas automaticamente) ou cole links diretos.
+            </p>
+          </div>
+        </div>
+
+        <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 10px; position: sticky; bottom: 0; z-index: 5;">
+          <button type="button" onclick="closeModal('product-editor-modal')" class="btn btn-sm btn-secondary">Cancelar</button>
+          <button type="submit" class="btn btn-sm btn-primary">💾 Salvar Peça</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5.5. Modal: Confirmação de Exclusão -->
+  <div id="confirm-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-card-sm animate-fade-up">
+      <h3 id="confirm-modal-title" style="font-size: 1rem; font-weight: 700; margin-bottom: 6px;">Confirmar ação</h3>
+      <p id="confirm-modal-text" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 18px;">Tem certeza?</p>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button type="button" onclick="closeModal('confirm-modal')" class="btn btn-sm btn-subtle">Cancelar</button>
+        <button type="button" id="confirm-modal-action-btn" class="btn btn-sm btn-danger">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5.6. Modal: Política de Privacidade & LGPD -->
+  <div id="privacy-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-card-sm" style="max-width: 480px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h3 style="font-size: 1rem; font-weight: 800;">🔒 Privacidade &amp; LGPD</h3>
+        <button type="button" onclick="closeModal('privacy-modal')" class="icon-btn" style="width: 30px; height: 30px;">✕</button>
+      </div>
+      <div style="font-size: 0.8rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
+        <p><strong>1. Coleta Mínima de Dados:</strong> Coletamos apenas nome, WhatsApp e detalhes da solicitação enviados voluntariamente para fins de orçamento e atendimento.</p>
+        <p><strong>2. Uso das Informações:</strong> Seus dados são utilizados exclusivamente para responder ao seu pedido ou dúvida pelo WhatsApp.</p>
+      </div>
+      <button type="button" onclick="closeModal('privacy-modal')" class="btn btn-sm btn-primary w-full">Entendi</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 6. BANNER DE CONSENTIMENTO LGPD E NOTIFICAÇÕES TOAST                  -->
+  <!-- ===================================================================== -->
+  <div id="lgpd-banner" class="lgpd-banner">
+    <p style="font-size: 0.76rem; color: var(--text-muted); margin-bottom: 12px;">
+      🍪 Utilizamos recursos essenciais de armazenamento para o funcionamento do site. Consulte nossa política de privacidade para saber mais.
+    </p>
+    <div style="display: flex; gap: 8px;">
+      <button type="button" onclick="acceptLgpd()" class="btn btn-sm btn-primary">Aceitar</button>
+      <button type="button" onclick="openPrivacyModal()" class="btn btn-sm btn-subtle">Saiba mais</button>
+    </div>
+  </div>
+
+  <!-- Container onde aparecem os avisos rápidos no canto superior direito -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 7. JAVASCRIPT + BANCO DE DADOS EM NUVEM + COMPRESSÃO DE IMAGENS       -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    /* =========================================================================
+       7.0. IMPORTAÇÃO E CONEXÃO COM O BANCO DE DADOS EM NUVEM
+       ========================================================================= */
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+      EmailAuthProvider,
+      reauthenticateWithCredential,
+      updatePassword
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+      collection
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Identificador da aplicação e configuração do Firebase (conectado para produção no Netlify)
+    const appId = typeof __app_id !== 'undefined' ? __app_id : '3d-diniz-oficial';
+    const manualFirebaseConfig = {
+      apiKey: "AIzaSyDS-_ouAbrGj0NUC_Vzmc3T5tuXPEAHn_M",
+      authDomain: "d-diniz-d0aa2.firebaseapp.com",
+      projectId: "d-diniz-d0aa2",
+      storageBucket: "d-diniz-d0aa2.firebasestorage.app",
+      messagingSenderId: "804782373194",
+      appId: "1:804782373194:web:97a1ca93a3cd1c279369b3"
+    };
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : manualFirebaseConfig;
+
+    // UID autorizado para administrar esta loja. Deve corresponder ao UID usado nas regras do Firestore.
+    const ADMIN_UID = '86motYYZJZUrHfs0n7U15SkAMIl1';
+
+    function isAdminUser(user) {
+      return Boolean(user && !user.isAnonymous && user.uid === ADMIN_UID);
+    }
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let hasSeededInitialProducts = false;
+    let isProductsCollectionEmpty = false;
+    let inboxUnsubscribe = null;
+
+    // Helpers de caminhos estruturados no banco de dados
+    function getPublicCollection(collectionName) {
+      return collection(db, 'artifacts', appId, 'public', 'data', collectionName);
+    }
+
+    function getPublicDoc(collectionName, documentId) {
+      return doc(db, 'artifacts', appId, 'public', 'data', collectionName, documentId);
+    }
+
+    function updateDbStatusBadge(text, isOnline) {
+      const badge = document.getElementById('db-sync-badge');
+      if (!badge) return;
+      badge.textContent = text;
+      if (isOnline) {
+        badge.style.backgroundColor = 'rgba(16, 185, 129, 0.14)';
+        badge.style.color = 'var(--success-hover)';
+      } else {
+        badge.style.backgroundColor = 'rgba(245, 158, 11, 0.14)';
+        badge.style.color = 'var(--warning)';
+      }
+    }
+
+    /* =========================================================================
+       7.1. ESTADO GLOBAL E DADOS INICIAIS DA LOJA (appState)
+       ========================================================================= */
+    const defaultProductsSeed = [
+      {
+        id: 'prod-1',
+        name: 'Mascote Flamengo',
+        category: 'Action Figures',
+        price: 89.90,
+        material: 'PLA+ Preto Fosco & Ciano',
+        specs: '21cm altura • Alta resistência',
+        readyToShip: true,
+        rating: 4.9,
+        reviewsCount: 24,
+        image: '1.png',
+        description: 'Uma peça especial, cheia de detalhes, perfeita para decorar sua coleção ou presentear aquele torcedor apaixonado!',
+        createdAt: 1700000006
+      },
+      {
+        id: 'prod-2',
+        name: 'Mascote Fluminense',
+        category: 'Action Figures',
+        price: 159.90,
+        material: 'Resina 8K + Pintura Manual',
+        specs: '22cm altura • Detalhes em alta definição',
+        readyToShip: true,
+        rating: 5.0,
+        reviewsCount: 31,
+        image: '2.png',
+        description: 'Escultura colecionável com alto nível de detalhamento na armadura e pintura sombreada artesanal.',
+        createdAt: 1700000005
+      },
+      {
+        id: 'prod-3',
+        name: 'Boneco Hulk',
+        category: 'Decoração',
+        price: 54.90,
+        material: 'PLA Silk Mármore / Branco',
+        specs: '18cm altura • Ideal para plantas secas',
+        readyToShip: true,
+        rating: 4.8,
+        reviewsCount: 18,
+        image: '3.png',
+        description: 'Escultura colecionável com alto nível de detalhamento na armadura e pintura sombreada artesanal.',
+        createdAt: 1700000004
+      },
+      {
+        id: 'prod-4',
+        name: 'Enfeite de Natal',
+        category: 'Utilidades & Setup',
+        price: 69.90,
+        material: 'PETG Carbono Reforçado',
+        specs: 'Abertura ajustável • Base antiderrapante',
+        readyToShip: true,
+        rating: 4.9,
+        reviewsCount: 15,
+        image: '4.png',
+        description: 'Enfeite de natal, para dias especiais, deixa o ambiente em clima de Natal.',
+        createdAt: 1700000003
+      },
+      {
+        id: 'prod-5',
+        name: 'Objeto de decoração Cristão',
+        category: 'Action Figures',
+        price: 94.90,
+        material: 'PLA Silk Dual-Color',
+        specs: '45cm comprimento • 100% articulado',
+        readyToShip: false,
+        rating: 5.0,
+        reviewsCount: 42,
+        image: '5.png',
+        description: 'Impresso em peça única com articulações fluidas e brilho metálico que muda conforme a luz.',
+        createdAt: 1700000002
+      },
+      {
+        id: 'prod-6',
+        name: 'Trofeu de competição de Jogos',
+        category: 'Peças Técnicas',
+        price: 45.00,
+        material: 'PETG / ABS Industrial',
+        specs: 'Modelagem sob medida • Alta durabilidade',
+        readyToShip: false,
+        rating: 4.9,
+        reviewsCount: 12,
+        image: '6.png',
+        description: 'Reproduzimos peças quebradas, suportes específicos e protótipos mecânicos em materiais resistentes.',
+        createdAt: 1700000001
+      }
+    ];
+
+    const appState = {
+      isAdminAuthenticated: false,
+      currentAdminSubTab: 'products',
+      selectedCategory: 'Todos',
+      categories: ['Action Figures', 'Decoração', 'Utilidades & Setup', 'Peças Técnicas', 'Personalizados'],
+      cart: [],
+      uploadedProductImages: ['', '', ''],
+      detailGalleryImages: [],
+      detailGalleryIndex: 0,
+
+      settings: {
+        whatsapp: '5522999999999'
+      },
+
+      products: [...defaultProductsSeed],
+
+      inboxItems: [],
+    };
+
+    /* =========================================================================
+       7.2. COMPRESSÃO E REDIMENSIONAMENTO DE FOTOS DE SMARTPHONE (CANVAS)
+       Reduz fotos pesadas (ex: 5 MB / 4000px) para ~80 KB / max 800px antes
+       de salvar no banco de dados, garantindo carregamento rápido no celular.
+       ========================================================================= */
+    function compressSmartphoneImage(file, maxDimension = 800, quality = 0.78) {
+      return new Promise(function (resolve, reject) {
+        const reader = new FileReader();
+
+        reader.onload = function (readerEvent) {
+          const img = new Image();
+
+          img.onload = function () {
+            let targetWidth = img.width;
+            let targetHeight = img.height;
+
+            // Redimensiona proporcionalmente caso ultrapasse o limite máximo
+            if (targetWidth > maxDimension || targetHeight > maxDimension) {
+              if (targetWidth > targetHeight) {
+                targetHeight = Math.round((targetHeight * maxDimension) / targetWidth);
+                targetWidth = maxDimension;
+              } else {
+                targetWidth = Math.round((targetWidth * maxDimension) / targetHeight);
+                targetHeight = maxDimension;
+              }
+            }
+
+            // Desenha a imagem redimensionada em um elemento Canvas oculto
+            const canvas = document.createElement('canvas');
+            canvas.width = targetWidth;
+            canvas.height = targetHeight;
+
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+
+            // Converte para JPEG otimizado (leve e compatível com o banco de dados)
+            const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
+            const originalKb = Math.round(file.size / 1024);
+            const compressedKb = Math.round((compressedDataUrl.length * 3) / 4 / 1024);
+
+            resolve({
+              dataUrl: compressedDataUrl,
+              originalKb: originalKb,
+              compressedKb: compressedKb,
+              width: targetWidth,
+              height: targetHeight
+            });
+          };
+
+          img.onerror = function () {
+            reject(new Error('Não foi possível processar esta imagem.'));
+          };
+
+          img.src = readerEvent.target.result;
+        };
+
+        reader.onerror = function () {
+          reject(new Error('Erro ao ler o arquivo selecionado.'));
+        };
+
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* =========================================================================
+       7.3. INICIALIZAÇÃO DO BANCO DE DADOS E SINCRONIZAÇÃO EM TEMPO REAL
+       ========================================================================= */
+    async function seedDefaultProductsIfAdmin() {
+      if (!db || !isAdminUser(currentUser) || hasSeededInitialProducts || !isProductsCollectionEmpty) {
+        return;
+      }
+      hasSeededInitialProducts = true;
+      try {
+        for (const prod of defaultProductsSeed) {
+          await setDoc(getPublicDoc('products', prod.id), prod);
+        }
+      } catch (err) {
+        hasSeededInitialProducts = false;
+        console.error('Erro ao inicializar catálogo padrão:', err);
+      }
+    }
+
+    function startAdminInboxListener() {
+      if (!db || !isAdminUser(currentUser) || inboxUnsubscribe) return;
+      inboxUnsubscribe = onSnapshot(
+        getPublicCollection('inbox'),
+        function (snapshot) {
+          const loadedInbox = snapshot.docs.map(function (docSnap) {
+            return Object.assign({ id: docSnap.id }, docSnap.data());
+          });
+          loadedInbox.sort(function (a, b) {
+            return (b.createdAt || 0) - (a.createdAt || 0);
+          });
+          appState.inboxItems = loadedInbox;
+          renderAdminInbox();
+        },
+        function (error) {
+          console.error('Erro ao sincronizar mensagens/pedidos:', error);
+        }
+      );
+    }
+
+    function stopAdminInboxListener() {
+      if (inboxUnsubscribe) {
+        inboxUnsubscribe();
+        inboxUnsubscribe = null;
+      }
+    }
+
+    async function initCloudDatabase() {
+      if (!firebaseConfig) {
+        updateDbStatusBadge('🟡 Modo Local (Sem Config)', false);
+        return;
+      }
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // 1. Mantém sessão do lojista se já estiver logado; caso contrário autentica como visitante anônimo
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          currentUser = await new Promise(function (resolve) {
+            const unsubscribe = onAuthStateChanged(auth, function (user) {
+              unsubscribe();
+              resolve(user);
+            });
+          });
+          if (!currentUser) {
+            const cred = await signInAnonymously(auth);
+            currentUser = cred.user;
+          }
+        }
+
+        if (!currentUser) return;
+        appState.isAdminAuthenticated = isAdminUser(currentUser);
+        updateDbStatusBadge('🟢 Banco Sincronizado', true);
+
+        // 2. Sincroniza Produtos em tempo real
+        onSnapshot(
+          getPublicCollection('products'),
+          async function (snapshot) {
+            isProductsCollectionEmpty = snapshot.empty;
+            if (snapshot.empty) {
+              await seedDefaultProductsIfAdmin();
+              return;
+            }
+
+            const loadedProducts = snapshot.docs.map(function (docSnap) {
+              return Object.assign({ id: docSnap.id }, docSnap.data());
+            });
+            // Ordena em memória do mais recente para o mais antigo
+            loadedProducts.sort(function (a, b) {
+              return (b.createdAt || 0) - (a.createdAt || 0);
+            });
+            appState.products = loadedProducts;
+            syncCategoriesFromProducts();
+            renderCategoryPills();
+            populateCategorySelect();
+            filterAndRenderProducts();
+            renderAdminProductsList();
+          },
+          function (error) {
+            console.error('Erro ao sincronizar produtos:', error);
+          }
+        );
+
+        // 3. Sincroniza Pedidos e Mensagens apenas quando o lojista estiver autenticado
+        if (appState.isAdminAuthenticated) {
+          startAdminInboxListener();
+        }
+
+        // 4. Sincroniza Configurações da Loja (WhatsApp e Categorias)
+        onSnapshot(
+          getPublicDoc('settings', 'main'),
+          function (docSnap) {
+            if (docSnap.exists()) {
+              const data = docSnap.data();
+              Object.assign(appState.settings, data);
+              if (Array.isArray(data.categories) && data.categories.length > 0) {
+                appState.categories = data.categories.slice();
+                renderCategoryPills();
+                populateCategorySelect();
+              }
+            }
+          },
+          function (error) {
+            console.error('Erro ao sincronizar configurações:', error);
+          }
+        );
+      } catch (err) {
+        console.error('Falha na conexão com o banco:', err);
+        updateDbStatusBadge('🟡 Modo Local (Offline)', false);
+      }
+    }
+
+    /* =========================================================================
+       7.4. CONTROLE DE TEMA (ABRE NO MODO CLARO E PERMITE ALTERNAR)
+       ========================================================================= */
+    function toggleDarkMode() {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.toggle('dark');
+
+      document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+      document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', isDark ? '#090d16' : '#f8fafc');
+      }
+    }
+
+    /* =========================================================================
+       7.5. UTILITÁRIOS DE NOTIFICAÇÃO (TOAST), MODAIS E ÁREA DE TRANSFERÊNCIA
+       ========================================================================= */
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className = 'toast-item animate-fade-up';
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(function () {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(function () {
+          toast.remove();
+        }, 260);
+      }, 3200);
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function openPrivacyModal() {
+      document.getElementById('privacy-modal').classList.remove('hidden');
+    }
+
+    const LGPD_STORAGE_KEY = '3d_diniz_lgpd_accepted';
+
+    function checkLgpdConsent() {
+      try {
+        if (localStorage.getItem(LGPD_STORAGE_KEY) === 'true') {
+          const banner = document.getElementById('lgpd-banner');
+          if (banner) banner.classList.add('hidden');
+        }
+      } catch (err) {
+        // Ignora erro caso o armazenamento local esteja bloqueado
+      }
+    }
+
+    function acceptLgpd() {
+      try {
+        localStorage.setItem(LGPD_STORAGE_KEY, 'true');
+      } catch (err) {
+        // Ignora erro caso o armazenamento local esteja bloqueado
+      }
+      document.getElementById('lgpd-banner').classList.add('hidden');
+      showToast('Preferências de privacidade salvas.');
+    }
+
+    function copyTextToClipboard(text) {
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      tempInput.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        console.warn('Não foi possível copiar automaticamente:', err);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    /* =========================================================================
+       7.6. INTEGRAÇÃO COM WHATSAPP
+       ========================================================================= */
+    function openDirectWhatsApp(customMessage) {
+      const cleanPhone = (appState.settings.whatsapp || '5522999999999').replace(/\D/g, '');
+      const encodedText = encodeURIComponent(customMessage || 'Olá Diniz! Vim pelo seu site e gostaria de fazer um pedido.');
+      window.open('https://wa.me/' + cleanPhone + '?text=' + encodedText, '_blank', 'noopener,noreferrer');
+    }
+
+    /* =========================================================================
+       7.7. CATÁLOGO VISUAL DE PRODUTOS, BUSCA E FILTROS POR CATEGORIA
+       ========================================================================= */
+    function getProductImages(prod) {
+      if (Array.isArray(prod.images) && prod.images.length > 0) {
+        return prod.images.filter(Boolean).slice(0, 3);
+      }
+      return prod.image ? [prod.image] : [];
+    }
+
+    function syncCategoriesFromProducts() {
+      appState.products.forEach(function (prod) {
+        if (prod.category && appState.categories.indexOf(prod.category) === -1) {
+          appState.categories.push(prod.category);
+        }
+      });
+    }
+
+    function populateCategorySelect(selectedValue) {
+      const selectEl = document.getElementById('edit-prod-category');
+      if (!selectEl) return;
+      const currentVal = selectedValue || selectEl.value;
+
+      selectEl.innerHTML = appState.categories.map(function (cat) {
+        return '<option value="' + cat + '">' + cat + '</option>';
+      }).join('');
+
+      if (currentVal && appState.categories.indexOf(currentVal) !== -1) {
+        selectEl.value = currentVal;
+      }
+    }
+
+    function toggleNewCategoryBox() {
+      const box = document.getElementById('new-category-box');
+      if (!box) return;
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) {
+        document.getElementById('new-category-input').focus();
+      }
+    }
+
+    async function createNewCategory() {
+      const input = document.getElementById('new-category-input');
+      if (!input) return;
+      const rawName = input.value.trim();
+      if (!rawName || rawName.toLowerCase() === 'todos') {
+        showToast('Digite um nome válido para a categoria.');
+        return;
+      }
+
+      const existing = appState.categories.find(function (c) {
+        return c.toLowerCase() === rawName.toLowerCase();
+      });
+
+      const finalCategoryName = existing || rawName;
+      if (!existing) {
+        appState.categories.push(finalCategoryName);
+        if (db && currentUser) {
+          try {
+            await setDoc(getPublicDoc('settings', 'main'), { categories: appState.categories }, { merge: true });
+          } catch (err) {
+            console.error('Erro ao salvar nova categoria:', err);
+          }
+        }
+      }
+
+      populateCategorySelect(finalCategoryName);
+      renderCategoryPills();
+      input.value = '';
+      document.getElementById('new-category-box').classList.add('hidden');
+      showToast('🏷️ Categoria "' + finalCategoryName + '" selecionada!');
+    }
+
+    function confirmDeleteSelectedCategory() {
+      const selectEl = document.getElementById('edit-prod-category');
+      if (!selectEl) return;
+      const categoryToDelete = selectEl.value;
+      if (!categoryToDelete) return;
+
+      if (appState.categories.length <= 1) {
+        showToast('⚠️ É necessário manter pelo menos uma categoria.');
+        return;
+      }
+
+      const affectedProducts = appState.products.filter(function (p) {
+        return p.category === categoryToDelete;
+      });
+      const fallbackCategory = appState.categories.find(function (c) {
+        return c !== categoryToDelete;
+      });
+
+      document.getElementById('confirm-modal-title').textContent = 'Excluir Categoria';
+      document.getElementById('confirm-modal-text').textContent =
+        affectedProducts.length > 0
+          ? 'Deseja excluir a categoria "' + categoryToDelete + '"? Os ' + affectedProducts.length + ' produto(s) dela serão movidos para "' + fallbackCategory + '".'
+          : 'Deseja excluir a categoria "' + categoryToDelete + '" permanentemente?';
+
+      const actionBtn = document.getElementById('confirm-modal-action-btn');
+      actionBtn.onclick = async function () {
+        appState.categories = appState.categories.filter(function (c) {
+          return c !== categoryToDelete;
+        });
+
+        if (appState.selectedCategory === categoryToDelete) {
+          appState.selectedCategory = 'Todos';
+        }
+
+        affectedProducts.forEach(function (prod) {
+          prod.category = fallbackCategory;
+        });
+
+        if (db && currentUser) {
+          try {
+            await setDoc(getPublicDoc('settings', 'main'), { categories: appState.categories }, { merge: true });
+            for (const prod of affectedProducts) {
+              await setDoc(getPublicDoc('products', prod.id), { category: fallbackCategory }, { merge: true });
+            }
+          } catch (err) {
+            console.error('Erro ao excluir categoria:', err);
+          }
+        }
+
+        populateCategorySelect(fallbackCategory);
+        renderCategoryPills();
+        filterAndRenderProducts();
+        renderAdminProductsList();
+        closeModal('confirm-modal');
+        showToast('🗑️ Categoria "' + categoryToDelete + '" excluída!');
+      };
+
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function renderCategoryPills() {
+      syncCategoriesFromProducts();
+      const categories = ['Todos'].concat(appState.categories);
+      const container = document.getElementById('category-pills');
+      if (!container) return;
+
+      container.innerHTML = categories.map(function (cat) {
+        const activeClass = appState.selectedCategory === cat ? ' active' : '';
+        return '<button type="button" onclick="selectCategory(\'' + cat.replace(/'/g, "\\'") + '\')" class="pill-btn' + activeClass + '">' + cat + '</button>';
+      }).join('');
+    }
+
+    function selectCategory(category) {
+      appState.selectedCategory = category;
+      renderCategoryPills();
+      filterAndRenderProducts();
+    }
+
+    function resetFilters() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('filter-ready-only').checked = false;
+      appState.selectedCategory = 'Todos';
+      renderCategoryPills();
+      filterAndRenderProducts();
+    }
+
+    function filterAndRenderProducts() {
+      const searchText = (document.getElementById('search-input').value || '').toLowerCase().trim();
+      const readyOnly = document.getElementById('filter-ready-only').checked;
+
+      const filteredProducts = appState.products.filter(function (prod) {
+        const matchCategory = appState.selectedCategory === 'Todos' || prod.category === appState.selectedCategory;
+        const matchReady = !readyOnly || prod.readyToShip;
+        const matchSearch = !searchText ||
+          prod.name.toLowerCase().includes(searchText) ||
+          prod.category.toLowerCase().includes(searchText) ||
+          prod.description.toLowerCase().includes(searchText);
+        return matchCategory && matchReady && matchSearch;
+      });
+
+      const grid = document.getElementById('products-grid');
+      const emptyBox = document.getElementById('products-empty');
+
+      if (filteredProducts.length === 0) {
+        grid.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      grid.innerHTML = filteredProducts.map(function (prod) {
+        const formattedPrice = Number(prod.price || 0).toFixed(2).replace('.', ',');
+        const readyBadge = prod.readyToShip ? '<span class="badge-ready">Pronta Entrega</span>' : '';
+
+        return (
+          '<article class="product-card" onclick="openProductDetail(\'' + prod.id + '\')">' +
+            '<div class="product-thumb">' +
+              '<img src="' + prod.image + '" alt="' + prod.name + '" onerror="this.onerror=null;this.src=\'https://placehold.co/600x450/f1f5f9/0891b2?text=3D+Diniz\';" />' +
+              readyBadge +
+            '</div>' +
+            '<div class="product-body">' +
+              '<span class="product-cat">' + prod.category + '</span>' +
+              '<h3 class="product-title">' + prod.name + '</h3>' +
+              '<p class="product-desc">' + prod.description + '</p>' +
+              '<div class="product-footer">' +
+                '<span class="product-price font-mono">R$ ' + formattedPrice + '</span>' +
+                '<button type="button" onclick="event.stopPropagation(); addToCart(\'' + prod.id + '\')" class="btn btn-sm btn-primary">Comprar</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    /* =========================================================================
+       7.8. JANELA MODAL DE DETALHES DO PRODUTO (GALERIA COM SETAS E TRANSIÇÃO)
+       ========================================================================= */
+    let detailImageSwitchTimer = null;
+
+    function updateDetailGalleryUI(index) {
+      const images = appState.detailGalleryImages;
+      if (!images || images.length === 0) return;
+
+      const total = images.length;
+      const nextIndex = ((index % total) + total) % total;
+      appState.detailGalleryIndex = nextIndex;
+
+      const mainImg = document.getElementById('detail-main-img');
+      const counterEl = document.getElementById('detail-gallery-counter');
+      const thumbs = document.querySelectorAll('.detail-thumb-item');
+
+      thumbs.forEach(function (thumb, idx) {
+        thumb.classList.toggle('active', idx === nextIndex);
+      });
+
+      if (counterEl) {
+        counterEl.textContent = (nextIndex + 1) + ' / ' + total;
+      }
+
+      if (!mainImg) return;
+
+      if (detailImageSwitchTimer) {
+        clearTimeout(detailImageSwitchTimer);
+      }
+
+      mainImg.classList.add('is-switching');
+      detailImageSwitchTimer = setTimeout(function () {
+        mainImg.src = images[nextIndex];
+        requestAnimationFrame(function () {
+          mainImg.classList.remove('is-switching');
+        });
+      }, 140);
+    }
+
+    function switchDetailImage(indexOrUrl) {
+      if (typeof indexOrUrl === 'number') {
+        updateDetailGalleryUI(indexOrUrl);
+        return;
+      }
+      const foundIndex = appState.detailGalleryImages.indexOf(indexOrUrl);
+      if (foundIndex >= 0) {
+        updateDetailGalleryUI(foundIndex);
+      } else {
+        const mainImg = document.getElementById('detail-main-img');
+        if (mainImg) mainImg.src = indexOrUrl;
+      }
+    }
+
+    function stepDetailImage(delta) {
+      updateDetailGalleryUI(appState.detailGalleryIndex + delta);
+    }
+
+    function openProductDetail(productId) {
+      const prod = appState.products.find(function (p) { return p.id === productId; });
+      if (!prod) return;
+
+      const formattedPrice = Number(prod.price || 0).toFixed(2).replace('.', ',');
+      const images = getProductImages(prod);
+      const mainImage = images[0] || 'https://placehold.co/600x450/f1f5f9/0891b2?text=3D+Diniz';
+
+      appState.detailGalleryImages = images.length > 0 ? images : [mainImage];
+      appState.detailGalleryIndex = 0;
+
+      const galleryArrowsHtml = images.length > 1
+        ? '<button type="button" onclick="stepDetailImage(-1)" class="gallery-nav-btn prev" aria-label="Foto anterior" title="Foto anterior">' +
+            '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>' +
+          '</button>' +
+          '<button type="button" onclick="stepDetailImage(1)" class="gallery-nav-btn next" aria-label="Próxima foto" title="Próxima foto">' +
+            '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>' +
+          '</button>' +
+          '<span id="detail-gallery-counter" class="gallery-counter-pill font-mono">1 / ' + images.length + '</span>'
+        : '';
+
+      const thumbsHtml = images.length > 1
+        ? '<div style="display: flex; gap: 8px; padding: 10px; background-color: var(--bg-subtle); justify-content: center;">' +
+            images.map(function (imgUrl, i) {
+              const activeClass = i === 0 ? ' active' : '';
+              return '<img src="' + imgUrl + '" alt="Foto ' + (i + 1) + '" onclick="switchDetailImage(' + i + ')" class="detail-thumb-item' + activeClass + '" />';
+            }).join('') +
+          '</div>'
+        : '';
+
+      const content = document.getElementById('product-detail-content');
+      content.innerHTML =
+        '<div class="product-detail-grid">' +
+          '<div style="display: flex; flex-direction: column; background-color: var(--bg-subtle);">' +
+            '<div class="detail-gallery-stage">' +
+              '<img id="detail-main-img" src="' + mainImage + '" alt="' + prod.name + '" class="product-detail-img" onerror="this.onerror=null;this.src=\'https://placehold.co/600x450/f1f5f9/0891b2?text=3D+Diniz\';" />' +
+              galleryArrowsHtml +
+            '</div>' +
+            thumbsHtml +
+          '</div>' +
+          '<div class="modal-body" style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px;">' +
+            '<div>' +
+              '<div style="display: flex; justify-content: space-between; align-items: center;">' +
+                '<span class="font-mono" style="font-size: 0.75rem; color: var(--primary); font-weight: 700;">' + prod.category + '</span>' +
+                '<button type="button" onclick="closeModal(\'product-detail-modal\')" class="icon-btn" style="width: 30px; height: 30px;">✕</button>' +
+              '</div>' +
+              '<h3 style="font-size: 1.25rem; font-weight: 800; margin: 6px 0;">' + prod.name + '</h3>' +
+              '<p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px;">★ ' + (prod.rating || 5.0).toFixed(1) + ' (' + (prod.reviewsCount || 1) + ' avaliações) • ' + prod.specs + '</p>' +
+              '<p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px;">' + prod.description + '</p>' +
+              '<div style="padding: 10px 12px; border-radius: 12px; background-color: var(--bg-subtle); font-size: 0.78rem;">' +
+                '<span style="color: var(--text-muted);">Material:</span> <strong>' + prod.material + '</strong>' +
+              '</div>' +
+            '</div>' +
+            '<div style="border-top: 1px solid var(--border-color); padding-top: 14px; display: flex; flex-direction: column; gap: 8px;">' +
+              '<div style="display: flex; justify-content: space-between; align-items: baseline;">' +
+                '<span style="font-size: 0.78rem; color: var(--text-muted);">Valor unitário:</span>' +
+                '<span class="font-mono" style="font-size: 1.4rem; font-weight: 800; color: var(--primary);">R$ ' + formattedPrice + '</span>' +
+              '</div>' +
+              '<button type="button" onclick="addToCart(\'' + prod.id + '\'); closeModal(\'product-detail-modal\'); openCartModal();" class="btn btn-sm btn-primary w-full">🛒 Comprar Agora</button>' +
+              '<button type="button" onclick="openDirectWhatsApp(\'Olá Diniz! Tenho interesse na peça: ' + prod.name + ' (R$ ' + formattedPrice + ').\')" class="btn btn-sm btn-success w-full">Tirar Dúvida no WhatsApp</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      document.getElementById('product-detail-modal').classList.remove('hidden');
+    }
+
+    /* =========================================================================
+       7.9. SACOLA DE COMPRAS E CHECKOUT VIA WHATSAPP
+       ========================================================================= */
+    function updateCartBadge() {
+      const badge = document.getElementById('cart-badge');
+      const totalQty = appState.cart.reduce(function (sum, item) { return sum + item.qty; }, 0);
+      badge.textContent = totalQty;
+    }
+
+    function addToCart(productId) {
+      const prod = appState.products.find(function (p) { return p.id === productId; });
+      if (!prod) return;
+
+      const existingItem = appState.cart.find(function (item) { return item.product.id === productId; });
+      if (existingItem) {
+        existingItem.qty += 1;
+      } else {
+        appState.cart.push({ product: prod, qty: 1 });
+      }
+
+      updateCartBadge();
+      showToast('🛒 "' + prod.name + '" adicionado à sacola!');
+    }
+
+    function updateCartItemQty(productId, delta) {
+      const index = appState.cart.findIndex(function (item) { return item.product.id === productId; });
+      if (index === -1) return;
+
+      appState.cart[index].qty += delta;
+      if (appState.cart[index].qty <= 0) {
+        appState.cart.splice(index, 1);
+      }
+
+      updateCartBadge();
+      renderCartItems();
+    }
+
+    function openCartModal() {
+      renderCartItems();
+      document.getElementById('cart-modal').classList.remove('hidden');
+    }
+
+    function renderCartItems() {
+      const container = document.getElementById('cart-items-container');
+      const totalEl = document.getElementById('cart-total-price');
+      const footerEl = document.getElementById('cart-footer');
+
+      if (appState.cart.length === 0) {
+        container.innerHTML =
+          '<div style="text-align: center; padding: 28px 10px;">' +
+            '<p style="font-weight: 700; margin-bottom: 4px;">Sua sacola está vazia</p>' +
+            '<p style="font-size: 0.78rem; color: var(--text-muted);">Escolha uma peça pronta no catálogo para começar.</p>' +
+          '</div>';
+        totalEl.textContent = 'R$ 0,00';
+        footerEl.classList.add('hidden');
+        return;
+      }
+
+      footerEl.classList.remove('hidden');
+      let total = 0;
+
+      container.innerHTML = appState.cart.map(function (item) {
+        const subtotal = item.product.price * item.qty;
+        total += subtotal;
+        return (
+          '<div class="cart-item-row">' +
+            '<img src="' + item.product.image + '" alt="' + item.product.name + '" style="width: 48px; height: 48px; border-radius: 10px; object-fit: cover;" />' +
+            '<div style="flex: 1; min-width: 0;">' +
+              '<p style="font-size: 0.82rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">' + item.product.name + '</p>' +
+              '<p class="font-mono" style="font-size: 0.78rem; color: var(--primary); font-weight: 700;">R$ ' + subtotal.toFixed(2).replace('.', ',') + '</p>' +
+            '</div>' +
+            '<div class="qty-controls">' +
+              '<button type="button" onclick="updateCartItemQty(\'' + item.product.id + '\', -1)" class="qty-btn">-</button>' +
+              '<span class="font-mono" style="width: 20px; text-align: center; font-size: 0.8rem; font-weight: 700;">' + item.qty + '</span>' +
+              '<button type="button" onclick="updateCartItemQty(\'' + item.product.id + '\', 1)" class="qty-btn">+</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      totalEl.textContent = 'R$ ' + total.toFixed(2).replace('.', ',');
+    }
+
+    async function checkoutViaWhatsApp() {
+      if (appState.cart.length === 0) return;
+
+      const total = appState.cart.reduce(function (sum, item) { return sum + item.product.price * item.qty; }, 0);
+      const lines = appState.cart.map(function (item) {
+        return '• ' + item.qty + 'x ' + item.product.name + ' (R$ ' + (item.product.price * item.qty).toFixed(2).replace('.', ',') + ')';
+      }).join('\n');
+
+      const newOrder = {
+        id: 'wpp-' + Date.now(),
+        type: 'WHATSAPP',
+        customer: 'Cliente Sacola Online',
+        summary: appState.cart.map(function (item) { return item.qty + 'x ' + item.product.name; }).join(', '),
+        total: 'R$ ' + total.toFixed(2).replace('.', ','),
+        status: 'Encaminhado ao WhatsApp',
+        time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+        createdAt: Date.now()
+      };
+
+      if (db && currentUser) {
+        try {
+          await setDoc(getPublicDoc('inbox', newOrder.id), newOrder);
+        } catch (err) {
+          console.error('Erro ao registrar pedido WhatsApp:', err);
+        }
+      } else {
+        appState.inboxItems.unshift(newOrder);
+      }
+
+      const msg = 'Olá Diniz! Gostaria de fechar o seguinte pedido pelo site:\n\n' + lines + '\n\n*Total: R$ ' + total.toFixed(2).replace('.', ',') + '*';
+      appState.cart = [];
+      updateCartBadge();
+      closeModal('cart-modal');
+      openDirectWhatsApp(msg);
+    }
+
+    /* =========================================================================
+       7.10. FORMULÁRIO DE CONTATO E ORÇAMENTO PERSONALIZADO
+       ========================================================================= */
+    async function submitCustomQuote(event) {
+      event.preventDefault();
+      const name = document.getElementById('quote-name').value.trim();
+      const whatsapp = document.getElementById('quote-whatsapp').value.trim();
+      const notes = document.getElementById('quote-notes').value.trim();
+
+      const newQuote = {
+        id: 'msg-' + Date.now(),
+        type: 'CONTATO',
+        customer: name + ' (' + whatsapp + ')',
+        customerName: name,
+        customerWhatsapp: whatsapp,
+        summary: notes,
+        total: 'Sob Consulta',
+        status: 'Novo Contato',
+        time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+        createdAt: Date.now()
+      };
+
+      if (db && currentUser) {
+        try {
+          await setDoc(getPublicDoc('inbox', newQuote.id), newQuote);
+        } catch (err) {
+          console.error('Erro ao salvar mensagem no banco:', err);
+        }
+      } else {
+        appState.inboxItems.unshift(newQuote);
+      }
+
+      event.target.reset();
+      showToast('✅ Mensagem salva e enviada! Responderemos em breve no seu WhatsApp.');
+    }
+
+    /* =========================================================================
+       7.11. PAINEL ADMINISTRATIVO (LOGIN, ABAS E RENDERIZAÇÃO)
+       ========================================================================= */
+    function updatePortalVisibility() {
+      const storefrontEl = document.getElementById('storefront-view');
+      const adminEl = document.getElementById('view-admin');
+
+      if (appState.isAdminAuthenticated) {
+        storefrontEl.classList.add('hidden');
+        adminEl.classList.remove('hidden');
+        renderAdminProductsList();
+        renderAdminInbox();
+      } else {
+        adminEl.classList.add('hidden');
+        storefrontEl.classList.remove('hidden');
+      }
+    }
+
+    function handleAdminAccess() {
+      if (appState.isAdminAuthenticated) {
+        updatePortalVisibility();
+      } else {
+        const errorEl = document.getElementById('login-error-msg');
+        if (errorEl) {
+          errorEl.textContent = '';
+          errorEl.classList.add('hidden');
+        }
+        document.getElementById('admin-login-modal').classList.remove('hidden');
+      }
+    }
+
+    async function submitAdminLogin(event) {
+      event.preventDefault();
+      const emailInput = document.getElementById('login-email');
+      const passwordInput = document.getElementById('login-password');
+      const errorEl = document.getElementById('login-error-msg');
+      const submitBtn = document.getElementById('login-submit-btn');
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      if (errorEl) {
+        errorEl.textContent = '';
+        errorEl.classList.add('hidden');
+      }
+
+      if (!auth) {
+        const msg = 'Banco de dados indisponível. Verifique a conexão com o Firebase.';
+        if (errorEl) {
+          errorEl.textContent = msg;
+          errorEl.classList.remove('hidden');
+        }
+        showToast('⚠️ ' + msg);
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Verificando...';
+      }
+
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        currentUser = cred.user;
+
+        // O login por e-mail/senha, sozinho, não concede acesso administrativo.
+        if (!isAdminUser(currentUser)) {
+          await signOut(auth);
+          const visitorCred = await signInAnonymously(auth);
+          currentUser = visitorCred.user;
+          appState.isAdminAuthenticated = false;
+
+          const unauthorizedError = new Error('Conta sem autorização administrativa.');
+          unauthorizedError.code = 'auth/admin-not-authorized';
+          throw unauthorizedError;
+        }
+
+        appState.isAdminAuthenticated = true;
+        passwordInput.value = '';
+        closeModal('admin-login-modal');
+        startAdminInboxListener();
+        await seedDefaultProductsIfAdmin();
+        updatePortalVisibility();
+        showToast('🔓 Bem-vindo ao Painel do Lojista!');
+      } catch (err) {
+        console.error('Erro no login administrativo:', err);
+        let friendlyMsg = 'E-mail ou senha inválidos.';
+        if (err.code === 'auth/admin-not-authorized') {
+          friendlyMsg = 'Esta conta não está autorizada a administrar esta loja.';
+        } else if (err.code === 'auth/too-many-requests') {
+          friendlyMsg = 'Muitas tentativas seguidas. Aguarde alguns minutos e tente novamente.';
+        } else if (err.code === 'auth/operation-not-allowed') {
+          friendlyMsg = 'Ative o provedor E-mail/Senha no Firebase Authentication.';
+        } else if (err.code === 'auth/network-request-failed') {
+          friendlyMsg = 'Sem conexão com a internet. Tente novamente.';
+        }
+        if (errorEl) {
+          errorEl.textContent = friendlyMsg;
+          errorEl.classList.remove('hidden');
+        }
+        showToast('⚠️ ' + friendlyMsg);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Entrar no Painel';
+        }
+      }
+    }
+
+    async function logoutAdmin() {
+      appState.isAdminAuthenticated = false;
+      stopAdminInboxListener();
+      updatePortalVisibility();
+      if (auth) {
+        try {
+          await signOut(auth);
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        } catch (err) {
+          console.error('Erro ao encerrar sessão:', err);
+        }
+      }
+      showToast('Você voltou para a vitrine da loja.');
+    }
+
+    function switchAdminSubTab(subTab) {
+      appState.currentAdminSubTab = subTab;
+      const tabs = ['products', 'inbox', 'settings'];
+
+      tabs.forEach(function (tabName) {
+        document.getElementById('admin-sub-' + tabName).classList.toggle('hidden', tabName !== subTab);
+        const btn = document.getElementById('admin-sub-btn-' + tabName);
+        if (btn) {
+          btn.classList.toggle('active', tabName === subTab);
+        }
+      });
+
+      if (subTab === 'products') renderAdminProductsList();
+      if (subTab === 'inbox') renderAdminInbox();
+      if (subTab === 'settings') {
+        document.getElementById('cfg-whatsapp').value = appState.settings.whatsapp || '';
+      }
+    }
+
+    /* =========================================================================
+       7.12. CRUD DE PRODUTOS COM UPLOAD OTIMIZADO DO CELULAR + BANCO DE DADOS
+       ========================================================================= */
+    function openProductEditorModal(productId) {
+      const form = document.getElementById('product-editor-form');
+      form.reset();
+      appState.uploadedProductImages = ['', '', ''];
+      document.getElementById('new-category-box').classList.add('hidden');
+      populateCategorySelect();
+
+      for (let i = 0; i < 3; i++) {
+        document.getElementById('edit-prod-preview-' + i).src = 'https://placehold.co/400x300/f1f5f9/0891b2?text=Foto+' + (i + 1);
+        document.getElementById('edit-prod-url-' + i).value = '';
+      }
+
+      if (productId) {
+        const prod = appState.products.find(function (p) { return p.id === productId; });
+        if (!prod) return;
+
+        document.getElementById('editor-modal-title').textContent = 'Editar Peça 3D';
+        document.getElementById('edit-prod-id').value = prod.id;
+        document.getElementById('edit-prod-name').value = prod.name;
+        populateCategorySelect(prod.category);
+        document.getElementById('edit-prod-price').value = prod.price;
+        document.getElementById('edit-prod-material').value = prod.material;
+        document.getElementById('edit-prod-specs').value = prod.specs;
+        document.getElementById('edit-prod-ready').checked = prod.readyToShip;
+        document.getElementById('edit-prod-desc').value = prod.description;
+
+        const existingImages = getProductImages(prod);
+        existingImages.forEach(function (imgUrl, idx) {
+          if (idx < 3 && imgUrl) {
+            appState.uploadedProductImages[idx] = imgUrl;
+            document.getElementById('edit-prod-preview-' + idx).src = imgUrl;
+            document.getElementById('edit-prod-url-' + idx).value = imgUrl.indexOf('data:') === 0 ? '' : imgUrl;
+          }
+        });
+        document.getElementById('edit-prod-img-status').textContent = 'Imagens atuais carregadas. Você pode adicionar até 3 fotos por produto.';
+      } else {
+        document.getElementById('editor-modal-title').textContent = 'Cadastrar Nova Peça 3D';
+        document.getElementById('edit-prod-id').value = '';
+        document.getElementById('edit-prod-img-status').textContent = 'Envie até 3 fotos do seu celular/PC (otimizadas automaticamente) ou cole links diretos.';
+      }
+
+      document.getElementById('product-editor-modal').classList.remove('hidden');
+    }
+
+    // Dispara automaticamente quando o dono escolhe uma foto da galeria ou câmera do celular
+    async function handleProductImageUpload(event, slotIndex) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const statusEl = document.getElementById('edit-prod-img-status');
+      statusEl.textContent = '⏳ Otimizando foto ' + (slotIndex + 1) + ' do dispositivo...';
+
+      try {
+        const result = await compressSmartphoneImage(file, 720, 0.72);
+        appState.uploadedProductImages[slotIndex] = result.dataUrl;
+        document.getElementById('edit-prod-preview-' + slotIndex).src = result.dataUrl;
+        document.getElementById('edit-prod-url-' + slotIndex).value = '';
+        statusEl.textContent =
+          '✅ Foto ' + (slotIndex + 1) + ' otimizada (' + result.width + 'x' + result.height + 'px): ' +
+          result.originalKb + ' KB → ' + result.compressedKb + ' KB';
+        showToast('📸 Foto ' + (slotIndex + 1) + ' reduzida de ' + result.originalKb + ' KB para ' + result.compressedKb + ' KB!');
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = '⚠️ Não foi possível otimizar esta foto. Tente outra imagem.';
+        showToast('Erro ao processar a imagem.');
+      }
+    }
+
+    function handleProductImageUrlInput(event, slotIndex) {
+      const url = event.target.value.trim();
+      appState.uploadedProductImages[slotIndex] = url;
+      document.getElementById('edit-prod-preview-' + slotIndex).src = url || ('https://placehold.co/400x300/f1f5f9/0891b2?text=Foto+' + (slotIndex + 1));
+      if (url) {
+        document.getElementById('edit-prod-img-status').textContent = '🌐 Usando URL externa na Foto ' + (slotIndex + 1) + '.';
+      }
+    }
+
+    function clearProductImageSlot(slotIndex) {
+      appState.uploadedProductImages[slotIndex] = '';
+      document.getElementById('edit-prod-file-' + slotIndex).value = '';
+      document.getElementById('edit-prod-url-' + slotIndex).value = '';
+      document.getElementById('edit-prod-preview-' + slotIndex).src = 'https://placehold.co/400x300/f1f5f9/0891b2?text=Foto+' + (slotIndex + 1);
+      document.getElementById('edit-prod-img-status').textContent = 'Foto ' + (slotIndex + 1) + ' removida.';
+    }
+
+    async function saveProductFromEditor(event) {
+      event.preventDefault();
+      const id = document.getElementById('edit-prod-id').value || ('prod-' + Date.now());
+      const name = document.getElementById('edit-prod-name').value.trim();
+      const category = document.getElementById('edit-prod-category').value;
+      const price = parseFloat(document.getElementById('edit-prod-price').value);
+      const material = document.getElementById('edit-prod-material').value.trim() || 'PLA+';
+      const specs = document.getElementById('edit-prod-specs').value.trim() || 'Impressão de alta precisão';
+      const readyToShip = document.getElementById('edit-prod-ready').checked;
+      const description = document.getElementById('edit-prod-desc').value.trim() || 'Peça impressa em 3D com acabamento cuidadoso.';
+
+      const collectedImages = [0, 1, 2].map(function (idx) {
+        const urlInput = document.getElementById('edit-prod-url-' + idx).value.trim();
+        return appState.uploadedProductImages[idx] || urlInput || '';
+      }).filter(Boolean);
+
+      if (collectedImages.length === 0) {
+        collectedImages.push('https://placehold.co/600x450/f1f5f9/0891b2?text=' + encodeURIComponent(name));
+      }
+
+      const existingIdx = appState.products.findIndex(function (p) { return p.id === id; });
+      const productObj = {
+        id: id,
+        name: name,
+        category: category,
+        price: price,
+        material: material,
+        specs: specs,
+        readyToShip: readyToShip,
+        rating: existingIdx >= 0 ? (appState.products[existingIdx].rating || 5.0) : 5.0,
+        reviewsCount: existingIdx >= 0 ? (appState.products[existingIdx].reviewsCount || 1) : 1,
+        image: collectedImages[0],
+        images: collectedImages,
+        description: description,
+        createdAt: existingIdx >= 0 ? (appState.products[existingIdx].createdAt || Date.now()) : Date.now()
+      };
+
+      // Persiste no banco de dados em nuvem
+      if (db && currentUser) {
+        try {
+          await setDoc(getPublicDoc('products', id), productObj);
+          showToast(existingIdx >= 0 ? '✓ Produto salvo na nuvem!' : '🎉 Nova peça publicada na nuvem!');
+        } catch (err) {
+          console.error('Erro ao salvar produto no banco:', err);
+          showToast('⚠️ Erro ao salvar no banco. Verifique o tamanho das imagens.');
+          return;
+        }
+      } else {
+        if (existingIdx >= 0) {
+          appState.products[existingIdx] = productObj;
+        } else {
+          appState.products.unshift(productObj);
+        }
+        renderCategoryPills();
+        filterAndRenderProducts();
+        renderAdminProductsList();
+        showToast('✓ Produto salvo!');
+      }
+
+      closeModal('product-editor-modal');
+    }
+
+    function confirmDeleteProduct(productId) {
+      const prod = appState.products.find(function (p) { return p.id === productId; });
+      if (!prod) return;
+
+      document.getElementById('confirm-modal-title').textContent = 'Excluir Produto';
+      document.getElementById('confirm-modal-text').textContent = 'Deseja remover "' + prod.name + '" permanentemente?';
+
+      const actionBtn = document.getElementById('confirm-modal-action-btn');
+      actionBtn.onclick = async function () {
+        if (db && currentUser) {
+          try {
+            await deleteDoc(getPublicDoc('products', productId));
+          } catch (err) {
+            console.error('Erro ao excluir produto:', err);
+          }
+        } else {
+          appState.products = appState.products.filter(function (p) { return p.id !== productId; });
+          filterAndRenderProducts();
+          renderAdminProductsList();
+        }
+        closeModal('confirm-modal');
+        showToast('Produto removido.');
+      };
+
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function renderAdminProductsList() {
+      document.getElementById('admin-prod-count').textContent = appState.products.length;
+      const container = document.getElementById('admin-products-list');
+      if (!container) return;
+
+      container.innerHTML = appState.products.map(function (prod) {
+        const badgeStyle = prod.readyToShip
+          ? 'background: rgba(16,185,129,0.14); color: var(--success-hover);'
+          : 'background: rgba(245,158,11,0.14); color: var(--warning);';
+        const badgeText = prod.readyToShip ? 'Pronta Entrega' : 'Sob Encomenda';
+
+        return (
+          '<div class="admin-product-row">' +
+            '<div class="admin-product-info">' +
+              '<img src="' + prod.image + '" alt="' + prod.name + '" class="admin-product-thumb" />' +
+              '<div>' +
+                '<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">' +
+                  '<strong style="font-size: 0.9rem;">' + prod.name + '</strong>' +
+                  '<span style="padding: 2px 8px; border-radius: 6px; font-size: 0.68rem; font-weight: 700; ' + badgeStyle + '">' + badgeText + '</span>' +
+                '</div>' +
+                '<p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">' +
+                  prod.category + ' • ' + prod.material + ' • <strong class="font-mono" style="color: var(--primary);">R$ ' + Number(prod.price || 0).toFixed(2).replace('.', ',') + '</strong>' +
+                '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div style="display: flex; gap: 8px;">' +
+              '<button type="button" onclick="openProductEditorModal(\'' + prod.id + '\')" class="btn btn-sm btn-subtle">✏️ Editar</button>' +
+              '<button type="button" onclick="confirmDeleteProduct(\'' + prod.id + '\')" class="btn btn-sm btn-danger">🗑️ Excluir</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeBrazilWhatsApp(rawPhone) {
+      let digits = String(rawPhone || '').replace(/\D/g, '');
+      if (!digits || digits.length < 8) return '';
+      if (digits.startsWith('0') && digits.length >= 11) {
+        digits = digits.replace(/^0+/, '');
+      }
+      if (!digits.startsWith('55') && (digits.length === 10 || digits.length === 11)) {
+        digits = '55' + digits;
+      }
+      return digits;
+    }
+
+    function extractCustomerWhatsapp(item) {
+      if (item && item.customerWhatsapp) {
+        return normalizeBrazilWhatsApp(item.customerWhatsapp);
+      }
+      if (item && item.customer) {
+        const match = String(item.customer).match(/\(([^)]+)\)/);
+        if (match && match[1].replace(/\D/g, '').length >= 8) {
+          return normalizeBrazilWhatsApp(match[1]);
+        }
+      }
+      return '';
+    }
+
+    function openCustomerWhatsApp(itemId) {
+      const item = appState.inboxItems.find(function (i) { return i.id === itemId; });
+      if (!item) return;
+
+      const phone = extractCustomerWhatsapp(item);
+      if (!phone) {
+        showToast('⚠️ Este contato não possui um número de WhatsApp válido.');
+        return;
+      }
+
+      const customerName = item.customerName || String(item.customer || '').split('(')[0].trim() || 'cliente';
+      const msg = 'Olá ' + customerName + '! Aqui é da 3D Diniz, recebemos sua solicitação pelo site (' + (item.summary || 'orçamento') + ') e vamos te atender.';
+      window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+    }
+
+    function renderAdminInbox() {
+      document.getElementById('admin-inbox-count').textContent = appState.inboxItems.length;
+      const container = document.getElementById('admin-orders-quotes-list');
+      if (!container) return;
+
+      if (appState.inboxItems.length === 0) {
+        container.innerHTML = '<p style="font-size: 0.82rem; color: var(--text-muted);">Nenhum pedido ou mensagem de cliente no momento.</p>';
+        return;
+      }
+
+      container.innerHTML = appState.inboxItems.map(function (item) {
+        const customerWa = extractCustomerWhatsapp(item);
+        const waBtnHtml = customerWa
+          ? '<button type="button" onclick="openCustomerWhatsApp(\'' + escapeHtml(item.id) + '\')" class="btn btn-sm btn-success" style="padding: 5px 10px; font-size: 0.72rem;" title="Conversar com este cliente no WhatsApp">' +
+              '<svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">' +
+                '<path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>' +
+              '</svg>' +
+              '<span>WhatsApp</span>' +
+            '</button>'
+          : '';
+
+        return (
+          '<div class="inbox-card">' +
+            '<div style="display: flex; justify-content: space-between; align-items: center;">' +
+              '<span class="hero-pill font-mono" style="margin: 0; font-size: 0.68rem;">' + escapeHtml(item.type) + '</span>' +
+              '<span style="font-size: 0.7rem; color: var(--text-muted);">' + escapeHtml(item.time) + '</span>' +
+            '</div>' +
+            '<strong style="font-size: 0.85rem;">' + escapeHtml(item.customer) + '</strong>' +
+            '<p style="font-size: 0.78rem; color: var(--text-muted);">' + escapeHtml(item.summary) + '</p>' +
+            '<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.74rem; padding-top: 6px; margin-top: 4px; border-top: 1px solid var(--border-color);">' +
+              '<div>' +
+                '<strong class="font-mono" style="color: var(--primary); display: block;">' + escapeHtml(item.total) + '</strong>' +
+                '<span style="color: var(--text-muted); font-size: 0.7rem;">' + escapeHtml(item.status) + '</span>' +
+              '</div>' +
+              '<div style="display: flex; align-items: center; gap: 6px;">' +
+                waBtnHtml +
+                '<button type="button" onclick="confirmDeleteInboxItem(\'' + escapeHtml(item.id) + '\')" class="btn btn-sm btn-danger" style="padding: 5px 10px; font-size: 0.72rem;">🗑️ Excluir</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function confirmDeleteInboxItem(itemId) {
+      const item = appState.inboxItems.find(function (i) { return i.id === itemId; });
+      if (!item) return;
+
+      document.getElementById('confirm-modal-title').textContent = 'Excluir Pedido / Mensagem';
+      document.getElementById('confirm-modal-text').textContent = 'Deseja excluir o registro de "' + item.customer + '" permanentemente?';
+
+      const actionBtn = document.getElementById('confirm-modal-action-btn');
+      actionBtn.onclick = async function () {
+        if (db && currentUser) {
+          try {
+            await deleteDoc(getPublicDoc('inbox', itemId));
+          } catch (err) {
+            console.error('Erro ao excluir registro:', err);
+          }
+        }
+        appState.inboxItems = appState.inboxItems.filter(function (i) { return i.id !== itemId; });
+        renderAdminInbox();
+        closeModal('confirm-modal');
+        showToast('Pedido/mensagem excluído.');
+      };
+
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+
+    async function changeAdminPassword(event) {
+      event.preventDefault();
+
+      const currentPassword = document.getElementById('current-admin-password').value;
+      const newPassword = document.getElementById('new-admin-password').value;
+      const confirmPassword = document.getElementById('confirm-admin-password').value;
+      const errorEl = document.getElementById('password-change-error');
+      const submitBtn = document.getElementById('change-password-btn');
+
+      errorEl.textContent = '';
+      errorEl.classList.add('hidden');
+
+      if (!currentUser || !currentUser.email || !auth) {
+        errorEl.textContent = 'Não foi possível identificar a conta autenticada. Saia do painel e entre novamente.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      if (newPassword.length < 6) {
+        errorEl.textContent = 'A nova senha precisa ter pelo menos 6 caracteres.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      if (newPassword !== confirmPassword) {
+        errorEl.textContent = 'A confirmação não corresponde à nova senha.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      if (currentPassword === newPassword) {
+        errorEl.textContent = 'A nova senha precisa ser diferente da senha atual.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Atualizando...';
+
+      try {
+        const credential = EmailAuthProvider.credential(currentUser.email, currentPassword);
+        await reauthenticateWithCredential(currentUser, credential);
+        await updatePassword(currentUser, newPassword);
+
+        document.getElementById('current-admin-password').value = '';
+        document.getElementById('new-admin-password').value = '';
+        document.getElementById('confirm-admin-password').value = '';
+        showToast('✅ Senha alterada com sucesso!');
+      } catch (err) {
+        console.error('Erro ao alterar senha:', err);
+
+        let friendlyMsg = 'Não foi possível alterar a senha. Verifique os dados e tente novamente.';
+        if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password') {
+          friendlyMsg = 'A senha atual está incorreta.';
+        } else if (err.code === 'auth/weak-password') {
+          friendlyMsg = 'A nova senha é muito fraca. Escolha uma senha mais segura.';
+        } else if (err.code === 'auth/requires-recent-login') {
+          friendlyMsg = 'Sua sessão expirou. Saia do painel, entre novamente e tente alterar a senha.';
+        } else if (err.code === 'auth/network-request-failed') {
+          friendlyMsg = 'Sem conexão com a internet. Verifique sua conexão e tente novamente.';
+        } else if (err.code === 'auth/too-many-requests') {
+          friendlyMsg = 'Muitas tentativas. Aguarde alguns minutos e tente novamente.';
+        }
+
+        errorEl.textContent = friendlyMsg;
+        errorEl.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Atualizar senha';
+      }
+    }
+
+    async function saveStoreSettings(event) {
+      event.preventDefault();
+      appState.settings.whatsapp = document.getElementById('cfg-whatsapp').value.trim();
+
+      if (db && currentUser) {
+        try {
+          await setDoc(getPublicDoc('settings', 'main'), { whatsapp: appState.settings.whatsapp }, { merge: true });
+        } catch (err) {
+          console.error('Erro ao salvar configurações:', err);
+          showToast('⚠️ Erro ao salvar configurações no banco de dados.');
+          return;
+        }
+      }
+
+      showToast('✅ Configurações salvas no banco de dados!');
+    }
+
+    /* =========================================================================
+       7.14. EXPORTAÇÃO GLOBAL DAS FUNÇÕES PARA OS EVENTOS DO HTML
+       ========================================================================= */
+    window.toggleDarkMode = toggleDarkMode;
+    window.openCartModal = openCartModal;
+    window.filterAndRenderProducts = filterAndRenderProducts;
+    window.resetFilters = resetFilters;
+    window.openDirectWhatsApp = openDirectWhatsApp;
+    window.submitCustomQuote = submitCustomQuote;
+    window.openPrivacyModal = openPrivacyModal;
+    window.handleAdminAccess = handleAdminAccess;
+    window.acceptLgpd = acceptLgpd;
+    window.openProductEditorModal = openProductEditorModal;
+    window.logoutAdmin = logoutAdmin;
+    window.switchAdminSubTab = switchAdminSubTab;
+    window.saveStoreSettings = saveStoreSettings;
+    window.changeAdminPassword = changeAdminPassword;
+    window.closeModal = closeModal;
+    window.checkoutViaWhatsApp = checkoutViaWhatsApp;
+    window.openCustomerWhatsApp = openCustomerWhatsApp;
+    window.submitAdminLogin = submitAdminLogin;
+    window.saveProductFromEditor = saveProductFromEditor;
+    window.handleProductImageUpload = handleProductImageUpload;
+    window.handleProductImageUrlInput = handleProductImageUrlInput;
+    window.clearProductImageSlot = clearProductImageSlot;
+    window.toggleNewCategoryBox = toggleNewCategoryBox;
+    window.createNewCategory = createNewCategory;
+    window.confirmDeleteSelectedCategory = confirmDeleteSelectedCategory;
+    window.switchDetailImage = switchDetailImage;
+    window.stepDetailImage = stepDetailImage;
+    window.selectCategory = selectCategory;
+    window.openProductDetail = openProductDetail;
+    window.addToCart = addToCart;
+    window.updateCartItemQty = updateCartItemQty;
+    window.confirmDeleteProduct = confirmDeleteProduct;
+    window.confirmDeleteInboxItem = confirmDeleteInboxItem;
+
+    /* =========================================================================
+       7.15. INICIALIZAÇÃO AUTOMÁTICA QUANDO A PÁGINA TERMINA DE CARREGAR
+       ========================================================================= */
+    function initApp() {
+      checkLgpdConsent();
+      populateCategorySelect();
+      renderCategoryPills();
+      filterAndRenderProducts();
+      renderAdminProductsList();
+      renderAdminInbox();
+      initCloudDatabase();
+    }
+
+    checkLgpdConsent();
+
+    if (document.readyState === 'complete') {
+      initApp();
+    } else {
+      window.addEventListener('load', initApp);
+    }
+  </script>
+</body>
+</html>
